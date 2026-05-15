@@ -8,6 +8,7 @@ import AlarmsScreen from './screens/AlarmsScreen';
 import RemindersScreen from './screens/RemindersScreen';
 import CalendarScreen from './screens/CalendarScreen';
 import type { Alarm, TabId } from './types';
+import { format12h } from './utils/time';
 
 const SCREEN_TITLES: Record<TabId, string> = {
   alarms: 'Alarms',
@@ -185,9 +186,19 @@ function AppInner() {
           padding: '32px',
         }}>
           <Bell size={56} color="var(--accent-text)" style={{ marginBottom: '24px', opacity: 0.9 }} />
-          <div style={{ fontSize: '4.5em', fontWeight: 700, color: 'var(--accent-text)', letterSpacing: '-0.03em', lineHeight: 1 }}>
-            {firingAlarm.time}
-          </div>
+          {(() => {
+            const { display, period } = format12h(firingAlarm.time);
+            return (
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px' }}>
+                <span style={{ fontSize: '4.5em', fontWeight: 700, color: 'var(--accent-text)', letterSpacing: '-0.03em', lineHeight: 1 }}>
+                  {display}
+                </span>
+                <span style={{ fontSize: '1.6em', fontWeight: 600, color: 'var(--accent-text)', opacity: 0.85 }}>
+                  {period}
+                </span>
+              </div>
+            );
+          })()}
           <div style={{ color: 'var(--accent-text)', opacity: 0.8, marginTop: '12px', fontSize: '1.1em', fontWeight: 500 }}>
             {firingAlarm.label}
           </div>

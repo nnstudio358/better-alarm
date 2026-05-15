@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Plus, Bell, Trash2, X } from 'lucide-react';
 import type { Alarm, Recurrence } from '../types';
+import { format12h } from '../utils/time';
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
@@ -101,9 +102,15 @@ export default function AlarmsScreen({ alarms, setAlarms }: Props) {
               }}
             >
               <div>
-                <div style={{ fontSize: '2.2em', fontWeight: 600, letterSpacing: '-0.02em', lineHeight: 1 }}>
-                  {alarm.time}
-                </div>
+                {(() => {
+                  const { display, period } = format12h(alarm.time);
+                  return (
+                    <div style={{ display: 'flex', alignItems: 'baseline', gap: '5px', lineHeight: 1 }}>
+                      <span style={{ fontSize: '2.2em', fontWeight: 600, letterSpacing: '-0.02em' }}>{display}</span>
+                      <span style={{ fontSize: '0.82em', fontWeight: 500, color: 'var(--text-muted)' }}>{period}</span>
+                    </div>
+                  );
+                })()}
                 <div style={{ color: 'var(--text-muted)', fontSize: '0.8em', marginTop: '5px' }}>
                   {alarm.label} · {RECURRENCE_LABELS[alarm.recurrence]}
                   {alarm.recurrence === 'weekly' && alarm.weekday !== undefined

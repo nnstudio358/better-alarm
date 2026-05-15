@@ -23,3 +23,10 @@ export interface ReminderList {
 }
 
 export type TabId = 'alarms' | 'reminders' | 'calendar';
+
+export interface CalendarEvent {
+  id: string;
+  date: string;
+  title: string;
+  time?: string;
+}
